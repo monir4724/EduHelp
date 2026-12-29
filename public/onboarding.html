@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>প্রোফাইল ও সিলেবাস সেটআপ — EduHelp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700&family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/student.css">
+</head>
+<body>
+  <header class="pub-header">
+    <div class="container pub-header-inner">
+      <a href="/index.html" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>EduHelp</span>
+      </a>
+      <span class="badge badge-info" id="step-badge">ধাপ ১ / ৩</span>
+    </div>
+  </header>
+
+  <main class="container section-block">
+    <div class="card stack-md" style="max-width:620px; margin-inline:auto">
+      <h1>আপনার প্রোফাইল সাজান</h1>
+      <p class="muted">আপনার শ্রেণি ও পরীক্ষার ধরন অনুযায়ী সঠিক পাঠ্যবই ও সিলেবাস দেখানোর জন্য নিচের তথ্যগুলো দিন।</p>
+
+      <div id="onboarding-alert"></div>
+
+      <form id="onboarding-form" class="stack-md" novalidate>
+        <!-- Step 1: Personal & Academic Info -->
+        <section id="step-1" class="stack-sm">
+          <div class="field">
+            <label for="ob-name">পূর্ণ নাম *</label>
+            <input id="ob-name" name="name" type="text" class="input" required placeholder="যেমন: তানভীর আহমেদ">
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="ob-class">শ্রেণি *</label>
+              <select id="ob-class" name="class_level" class="select" required>
+                <option value="">বাছাই করুন</option>
+                <option value="6">৬ষ্ঠ শ্রেণি</option>
+                <option value="7">৭ম শ্রেণি</option>
+                <option value="8">৮ম শ্রেণি</option>
+                <option value="9">৯ম শ্রেণি</option>
+                <option value="10">১০ম শ্রেণি</option>
+                <option value="11">১১শ শ্রেণি</option>
+                <option value="12">১২শ শ্রেণি</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="ob-medium">মাধ্যম *</label>
+              <select id="ob-medium" name="medium" class="select" required>
+                <option value="bangla">বাংলা মাধ্যম</option>
+                <option value="english">ইংরেজি ভার্সন</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="stream-group-wrap" class="grid-2 hidden">
+            <div class="field">
+              <label for="ob-stream">গ্রুপ (বিভাগ) *</label>
+              <select id="ob-stream" name="stream" class="select">
+                <option value="">বাছাই করুন</option>
+                <option value="science">বিজ্ঞান (Science)</option>
+                <option value="humanities">মানবিক (Humanities)</option>
+                <option value="business">ব্যবসায় শিক্ষা (Business Studies)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="ob-fourth">ঐচ্ছিক (৪র্থ) বিষয় *</label>
+              <select id="ob-fourth" name="fourth_subject_id" class="select">
+                <option value="">আগে শ্রেণি ও গ্রুপ বাছাই করুন</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ob-year">শিক্ষাবর্ষ *</label>
+            <input id="ob-year" name="academic_year" type="number" class="input" value="2026" min="2024" max="2030" required>
+          </div>
+        </section>
+
+        <!-- Step 2: School Search / Add -->
+        <section id="step-2" class="stack-sm hidden">
+          <h2>শিক্ষাপ্রতিষ্ঠান বাছাই করুন</h2>
+          <div class="field">
+            <label for="school-search">স্কুল বা কলেজের নাম খুঁজুন</label>
+            <div class="row">
+              <input id="school-search" type="search" class="input" style="flex:1" placeholder="স্কুলের নাম লিখুন...">
+              <button type="button" id="school-search-btn" class="btn btn-secondary">খুঁজুন</button>
+            </div>
+          </div>
+          <div id="school-results" class="stack-sm"></div>
+          <input type="hidden" name="school_id" id="ob-school-id">
+          <div id="selected-school-box" class="alert alert-info hidden"></div>
+
+          <details class="card">
+            <summary>তালিকায় আমার স্কুল নেই — নতুন যোগ করুন</summary>
+            <div class="stack-sm" style="margin-top:var(--s3)">
+              <div class="field">
+                <label for="new-school-name">নতুন প্রতিষ্ঠানের নাম</label>
+                <input id="new-school-name" type="text" class="input" placeholder="যেমন: মতিঝিল সরকারি বালক উচ্চ বিদ্যালয়">
+              </div>
+              <button type="button" id="add-school-btn" class="btn btn-secondary btn-sm">প্রতিষ্ঠান যোগ করুন</button>
+            </div>
+          </details>
+        </section>
+
+        <!-- Step 3: Exam System & Dates -->
+        <section id="step-3" class="stack-sm hidden">
+          <h2>পরীক্ষার কাঠামো ও সম্ভাব্য তারিখ</h2>
+          <div class="field">
+            <label for="ob-exam-system">পরীক্ষার ধরন</label>
+            <select id="ob-exam-system" name="exam_system" class="select">
+              <option value="three_exam">৩টি পরীক্ষা (প্রথম সাময়িক, দ্বিতীয় সাময়িক, বার্ষিক)</option>
+              <option value="two_exam">২টি পরীক্ষা (অর্ধবার্ষিক, বার্ষিক)</option>
+            </select>
+          </div>
+          <div id="exam-dates-wrap" class="stack-sm"></div>
+        </section>
+
+        <div class="row-between" style="padding-top:var(--s2)">
+          <button type="button" id="prev-btn" class="btn btn-secondary hidden">আগের ধাপ</button>
+          <div class="row" style="margin-left:auto">
+            <button type="button" id="next-btn" class="btn btn-primary">পরের ধাপ</button>
+            <button type="submit" id="submit-btn" class="btn btn-primary hidden">সম্পন্ন করুন</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/js/student/onboarding.js"></script>
+</body>
+</html>

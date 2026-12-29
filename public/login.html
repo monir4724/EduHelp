@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>লগইন — EduHelp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700&family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/student.css">
+</head>
+<body>
+  <header class="pub-header">
+    <div class="container pub-header-inner">
+      <a href="/index.html" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>EduHelp</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container section-block">
+    <div class="card stack-md" style="max-width:440px; margin-inline:auto; text-align:center">
+      <h1>EduHelp-এ প্রবেশ করুন</h1>
+      <p class="muted">শিক্ষার্থী ও শিক্ষকদের জন্য আলাদা পাসওয়ার্ডের প্রয়োজন নেই। আপনার Gmail অ্যাকাউন্ট দিয়ে লগইন করুন।</p>
+
+      <div id="login-status" class="stack-sm">
+        <a href="/auth/google/redirect" id="google-login-btn" class="btn btn-primary" style="width:100%">
+          Gmail দিয়ে login
+        </a>
+      </div>
+
+      <p class="text-sm muted" style="margin:0">
+        লগইন করলে আপনি আমাদের <a href="/privacy.html">তথ্য ও গোপনীয়তা নীতি</a> মেনে নিচ্ছেন।
+      </p>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/js/student/login.js"></script>
+</body>
+</html>

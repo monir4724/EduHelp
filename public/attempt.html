@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>পরীক্ষা — EduHelp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700&family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/student.css">
+</head>
+<body>
+  <header id="attempt-header" class="attempt-header">
+    <div class="container row-between">
+      <div class="row">
+        <strong id="attempt-title">পরীক্ষা</strong>
+        <span id="save-indicator" class="save-status" aria-live="polite"></span>
+      </div>
+      <div id="timer-box" class="timer-pill" aria-live="polite">⏳ --:--</div>
+    </div>
+  </header>
+
+  <main id="attempt-root" class="container page-content"></main>
+
+  <footer id="attempt-footer" class="attempt-footer hidden">
+    <div class="container row-between">
+      <div class="row">
+        <button type="button" id="prev-q-btn" class="btn btn-secondary btn-sm">আগের প্রশ্ন</button>
+        <button type="button" id="next-q-btn" class="btn btn-secondary btn-sm">পরের প্রশ্ন</button>
+      </div>
+      <div class="row">
+        <button type="button" id="submit-sec-btn" class="btn btn-secondary btn-sm">অংশ জমা</button>
+        <button type="button" id="submit-all-btn" class="btn btn-primary btn-sm">পরীক্ষা জমা দিন</button>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/js/student/attempt.js"></script>
+</body>
+</html>
