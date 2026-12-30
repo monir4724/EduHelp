@@ -1,15 +1,16 @@
-<!DOCTYPE html>
-<html lang="bn">
+﻿<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>লগইন — EduHelp</title>
+  <title>Sign in — EduHelp</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700&family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/animations.css">
   <link rel="stylesheet" href="/assets/css/student.css">
 </head>
 <body>
@@ -19,23 +20,54 @@
         <span class="brand-mark" aria-hidden="true">E</span>
         <span>EduHelp</span>
       </a>
+      <a href="/index.html" class="btn btn-secondary btn-sm">Back to home</a>
     </div>
   </header>
 
-  <main class="container section-block">
-    <div class="card stack-md" style="max-width:440px; margin-inline:auto; text-align:center">
-      <h1>EduHelp-এ প্রবেশ করুন</h1>
-      <p class="muted">শিক্ষার্থী ও শিক্ষকদের জন্য আলাদা পাসওয়ার্ডের প্রয়োজন নেই। আপনার Gmail অ্যাকাউন্ট দিয়ে লগইন করুন।</p>
+  <main class="auth-bg">
+    <div class="container">
+      <div class="auth-split">
+        <div class="auth-illus-panel">
+          <img src="/assets/img/hero-student.jpg" alt="Student studying with laptop and textbooks">
+          <div class="stack-xs">
+            <strong class="text-navy">Organize. Practice. Master.</strong>
+            <span class="text-sm muted">Personalized syllabus, timed tests, and rubric-based feedback.</span>
+          </div>
+        </div>
 
-      <div id="login-status" class="stack-sm">
-        <a href="/auth/google/redirect" id="google-login-btn" class="btn btn-primary" style="width:100%">
-          Gmail দিয়ে login
-        </a>
+        <div class="card stack-md" style="padding:var(--s7) var(--s6)">
+          <div class="stack-xs" style="text-align:center">
+            <h1 style="margin:0">Welcome back</h1>
+            <p class="muted text-sm" style="margin:0">Sign in with your Google account to access your syllabus and results.</p>
+          </div>
+
+          <div id="login-status" class="stack-sm">
+            <a href="/auth/google/redirect" id="google-login-btn" class="btn btn-primary btn-lg" style="width:100%">
+              Gmail দিয়ে login
+            </a>
+          </div>
+
+          <details style="border:1px solid var(--border); border-radius:12px; padding:var(--s3); background:var(--bg-secondary)">
+            <summary class="text-xs fw-600 text-navy" style="cursor:pointer">ডেমো লগইন (Local Testing)</summary>
+            <form id="demo-login-form" class="stack-sm" style="margin-top:var(--s3)" novalidate>
+              <div id="demo-login-alert"></div>
+              <div class="field" style="margin-bottom:0">
+                <label for="demo-email">Demo Email</label>
+                <input id="demo-email" name="email" type="email" class="input" required placeholder="student@eduhelp.local">
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="demo-password">Password</label>
+                <input id="demo-password" name="password" type="password" class="input" required placeholder="Password">
+              </div>
+              <button type="submit" id="demo-login-btn" class="btn btn-teal" style="width:100%">Sign in as Demo User</button>
+            </form>
+          </details>
+
+          <p class="text-xs muted" style="text-align:center; margin:0">
+            By signing in, you agree to our <a href="/privacy.html">Privacy Policy</a>.
+          </p>
+        </div>
       </div>
-
-      <p class="text-sm muted" style="margin:0">
-        লগইন করলে আপনি আমাদের <a href="/privacy.html">তথ্য ও গোপনীয়তা নীতি</a> মেনে নিচ্ছেন।
-      </p>
     </div>
   </main>
 

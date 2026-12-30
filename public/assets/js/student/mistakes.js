@@ -61,6 +61,8 @@ async function loadMistakes() {
       renderEmpty(box, {
         title: 'কোনো ভুল পাওয়া যায়নি',
         message: 'পরীক্ষা দিলে আপনার ভুলগুলো কনসেপ্ট অনুযায়ী এখানে জমা হবে।',
+        image: '/assets/img/study-notes.jpg',
+        imageAlt: 'Clean checklist notebook illustration',
       });
       root.appendChild(box);
       return;

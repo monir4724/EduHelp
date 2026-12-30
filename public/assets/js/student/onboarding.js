@@ -54,7 +54,7 @@ async function loadFourthSubjects() {
   fourthSelect.appendChild(el('option', { value: '', text: 'লোড হচ্ছে...' }));
   try {
     const data = await api.get(`/api/curriculum?class=${cls}&medium=${encodeURIComponent(medium)}&stream=${encodeURIComponent(stream)}`);
-    const subjects = (data?.subjects || []).filter((s) => s.is_optional || s.is_fourth_subject || true);
+    const subjects = (data?.subjects || []).filter((s) => s.is_fourth_subject);
     fourthSelect.textContent = '';
     fourthSelect.appendChild(el('option', { value: '', text: '৪র্থ বিষয় বাছাই করুন' }));
     for (const s of subjects) {

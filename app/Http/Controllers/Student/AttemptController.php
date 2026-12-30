@@ -194,8 +194,8 @@ class AttemptController extends Controller
                 'id' => $sec->id,
                 'type' => $sec->type,
                 'status' => $sec->status,
-                'started_at' => $sec->started_at,
-                'deadline_at' => $sec->deadline_at,
+                'started_at' => $sec->started_at ? \Carbon\Carbon::parse($sec->started_at, 'UTC')->toIso8601String() : null,
+                'deadline_at' => $sec->deadline_at ? \Carbon\Carbon::parse($sec->deadline_at, 'UTC')->toIso8601String() : null,
                 'questions' => [],
             ];
 
@@ -335,7 +335,18 @@ class AttemptController extends Controller
             return response()->json(['message' => $result['message']], 422);
         }
 
-        return response()->json(['section' => DB::table('attempt_sections')->where('id', $sec->id)->first()]);
+        $updatedSec = DB::table('attempt_sections')->where('id', $sec->id)->first();
+
+        return response()->json([
+            'section' => [
+                'id' => $updatedSec->id,
+                'type' => $updatedSec->type,
+                'status' => $updatedSec->status,
+                'started_at' => $updatedSec->started_at ? \Carbon\Carbon::parse($updatedSec->started_at, 'UTC')->toIso8601String() : null,
+                'deadline_at' => $updatedSec->deadline_at ? \Carbon\Carbon::parse($updatedSec->deadline_at, 'UTC')->toIso8601String() : null,
+            ],
+            'server_now' => now('UTC')->toIso8601String(),
+        ]);
     }
 
     public function saveAnswer(Request $request, int $id, int $part): JsonResponse

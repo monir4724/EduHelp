@@ -1,0 +1,283 @@
+/* EduHelp Landing Page — Colorful Tropical Emerald, Teal, Amber & Coral Theme
+ * STRICT RULE: NO purple, NO violet, NO indigo, NO blue on the landing page.
+ */
+.landing-page {
+  --lp-teal-900: #0A3832;
+  --lp-teal-700: #0B6B5A;
+  --lp-teal-600: #0E8570;
+  --lp-emerald-500: #10B981;
+  --lp-mint-100: #E3F6EF;
+  --lp-mint-200: #B9E8D7;
+
+  --lp-amber-700: #8A5200;
+  --lp-amber-500: #F2B138;
+  --lp-cream-100: #FFF4DC;
+  --lp-cream-200: #F5D596;
+
+  --lp-coral-700: #A83226;
+  --lp-coral-500: #E8634E;
+  --lp-coral-100: #FFEAE6;
+  --lp-coral-200: #F8C4BC;
+
+  --lp-leaf-700: #3E6316;
+  --lp-leaf-500: #88C043;
+  --lp-leaf-100: #EDF7DF;
+
+  --lp-ink: #102A26;
+  --lp-body: #2E4A45;
+  --lp-muted: #496660;
+  --lp-bg: #F6FBF8;
+  --lp-white: #FFFFFF;
+
+  background-color: var(--lp-bg);
+  color: var(--lp-body);
+}
+
+.landing-page .pub-header {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--lp-mint-200);
+}
+
+.landing-page .brand-logo {
+  color: var(--lp-ink);
+}
+
+.landing-page .brand-mark {
+  background: linear-gradient(135deg, var(--lp-teal-700) 0%, var(--lp-emerald-500) 100%);
+  color: #FFFFFF;
+}
+
+.landing-page .btn-primary {
+  background-color: var(--lp-teal-700);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(11, 107, 90, 0.25);
+}
+
+.landing-page .btn-primary:hover:not(:disabled) {
+  background-color: var(--lp-teal-900);
+  color: #FFFFFF;
+}
+
+.landing-page .btn-amber {
+  background-color: var(--lp-amber-500);
+  color: var(--lp-ink);
+  box-shadow: 0 8px 20px rgba(242, 177, 56, 0.28);
+}
+
+.landing-page .btn-amber:hover:not(:disabled) {
+  background-color: #E3A020;
+  color: var(--lp-ink);
+}
+
+.landing-page .btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--lp-ink);
+  border-color: var(--lp-mint-200);
+}
+
+.landing-page .btn-secondary:hover:not(:disabled) {
+  background-color: var(--lp-mint-100);
+  border-color: var(--lp-teal-600);
+  color: var(--lp-teal-900);
+}
+
+.landing-page .btn-ghost {
+  color: var(--lp-body);
+}
+
+.landing-page .btn-ghost:hover:not(:disabled) {
+  background-color: var(--lp-mint-100);
+  color: var(--lp-teal-900);
+}
+
+/* Vibrant Warm + Fresh Hero (NO purple, NO blue, NO indigo) */
+.lp-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #DDF6EC 0%, #FFF6E0 52%, #FFEBE5 100%);
+  border-bottom: 1px solid var(--lp-mint-200);
+  padding-block: 56px 68px;
+}
+
+.lp-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.42;
+}
+
+.lp-orb-1 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--lp-emerald-500) 0%, transparent 70%);
+  top: -100px;
+  left: -60px;
+}
+
+.lp-orb-2 {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, var(--lp-amber-500) 0%, transparent 70%);
+  bottom: -80px;
+  right: 30%;
+}
+
+.lp-orb-3 {
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, var(--lp-coral-500) 0%, transparent 70%);
+  top: -60px;
+  right: -60px;
+}
+
+.lp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--lp-mint-200);
+  color: var(--lp-teal-700);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  width: fit-content;
+  box-shadow: 0 2px 10px rgba(16, 42, 38, 0.06);
+}
+
+.lp-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--lp-coral-500);
+}
+
+.lp-hero h1 {
+  font-size: clamp(2.1rem, 1.4rem + 2.2vw, 3rem);
+  line-height: 1.18;
+  color: var(--lp-ink);
+  margin: 0;
+}
+
+.lp-highlight {
+  color: var(--lp-teal-700);
+  text-decoration: underline;
+  text-decoration-color: var(--lp-amber-500);
+  text-decoration-thickness: 5px;
+  text-underline-offset: 6px;
+}
+
+.lp-hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lp-hero-img {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 24px;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 22px 48px rgba(10, 56, 50, 0.16);
+}
+
+.lp-float-pill {
+  position: absolute;
+  background-color: #FFFFFF;
+  color: var(--lp-ink);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(16, 42, 38, 0.12);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lp-float-top {
+  top: 14px;
+  left: 6px;
+  border: 1.5px solid var(--lp-cream-200);
+  color: var(--lp-amber-700);
+}
+
+.lp-float-bottom {
+  bottom: 16px;
+  right: 8px;
+  border: 1.5px solid var(--lp-mint-200);
+  color: var(--lp-teal-700);
+}
+
+/* Colorful Section Cards */
+.lp-step-card {
+  text-align: center;
+  border-top: 5px solid var(--lp-teal-600);
+}
+.lp-step-2 { border-top-color: var(--lp-amber-500); }
+.lp-step-3 { border-top-color: var(--lp-coral-500); }
+
+.lp-badge-mint { background: var(--lp-mint-100); color: var(--lp-teal-700); }
+.lp-badge-cream { background: var(--lp-cream-100); color: var(--lp-amber-700); }
+.lp-badge-coral { background: var(--lp-coral-100); color: var(--lp-coral-700); }
+.lp-badge-leaf { background: var(--lp-leaf-100); color: var(--lp-leaf-700); }
+
+.lp-feature-card {
+  border-radius: 18px;
+  padding: 24px;
+  border: 1px solid transparent;
+  box-shadow: 0 6px 20px rgba(16, 42, 38, 0.05);
+}
+
+.lp-feat-mint { background-color: var(--lp-mint-100); border-color: var(--lp-mint-200); }
+.lp-feat-cream { background-color: var(--lp-cream-100); border-color: var(--lp-cream-200); }
+.lp-feat-coral { background-color: var(--lp-coral-100); border-color: var(--lp-coral-200); }
+.lp-feat-leaf { background-color: var(--lp-leaf-100); border-color: #C7E39F; }
+
+.lp-feat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.lp-icon-teal { background: var(--lp-teal-700); }
+.lp-icon-amber { background: var(--lp-amber-500); color: var(--lp-ink); }
+.lp-icon-coral { background: var(--lp-coral-500); }
+.lp-icon-leaf { background: var(--lp-leaf-700); }
+
+/* Stats Strip */
+.lp-stats-strip {
+  background: linear-gradient(110deg, var(--lp-teal-900) 0%, var(--lp-teal-700) 100%);
+  color: #FFFFFF;
+  border-radius: 22px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 16px 38px rgba(10, 56, 50, 0.18);
+}
+
+.lp-stats-strip h2,
+.lp-stats-strip p {
+  color: #FFFFFF;
+}
+
+.landing-page .pub-footer {
+  background-color: var(--lp-teal-900);
+  color: #CBE4DC;
+}
+
+.landing-page .pub-footer a {
+  color: #FFFFFF;
+}
+
+.landing-page .pub-footer a:hover {
+  color: var(--lp-amber-500);
+}

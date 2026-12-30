@@ -3,6 +3,7 @@
  */
 import { getStatusMeta, toBnDigits } from './format.js';
 import { api } from './api.js';
+import { icon } from './icons.js';
 
 export function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
@@ -99,8 +100,9 @@ export function renderBadge(status, customLabel = null) {
   ]);
 }
 
-export function renderProgressBar(percent, label = '') {
+export function renderProgressBar(percent, label = '', toneClass = '') {
   const clamped = Math.max(0, Math.min(100, Math.round(Number(percent) || 0)));
+  const fillClass = `progress-fill ${clamped >= 70 ? 'is-success' : ''} ${toneClass}`.trim();
   return el('div', { className: 'progress-wrap' }, [
     label
       ? el('div', { className: 'progress-head' }, [
@@ -111,12 +113,13 @@ export function renderProgressBar(percent, label = '') {
     el('div', {
       className: 'progress-track',
       role: 'progressbar',
+      'aria-label': label || 'Progress',
       'aria-valuenow': clamped,
       'aria-valuemin': 0,
       'aria-valuemax': 100,
     }, [
       el('div', {
-        className: `progress-fill ${clamped >= 70 ? 'is-success' : ''}`,
+        className: fillClass,
         style: `width: ${clamped}%`,
       }),
     ]),
@@ -132,14 +135,23 @@ export function renderSkeleton(container, count = 3, type = 'card') {
   container.appendChild(wrap);
 }
 
-export function renderEmpty(container, { title = 'কোনো তথ্য নেই', message = '', actionText = '', onAction = null } = {}) {
+export function renderEmpty(container, { title = 'কোনো তথ্য নেই', message = '', actionText = '', onAction = null, image = '/assets/img/goal-target.jpg', imageAlt = '' } = {}) {
   container.textContent = '';
   container.appendChild(
-    el('div', { className: 'empty-state' }, [
-      el('h3', { text: title }),
-      message ? el('p', { className: 'muted', text: message }) : null,
+    el('div', { className: 'empty-state stack-sm' }, [
+      image
+        ? el('img', {
+            src: image,
+            alt: imageAlt || title,
+            className: 'empty-illus',
+          })
+        : null,
+      el('h3', { text: title, style: 'margin:0' }),
+      message ? el('p', { className: 'muted text-sm', text: message, style: 'margin:0 auto; max-width:44ch' }) : null,
       actionText && onAction
-        ? el('button', { type: 'button', className: 'btn btn-primary', text: actionText, onClick: onAction })
+        ? el('div', { style: 'padding-top:var(--s2)' }, [
+            el('button', { type: 'button', className: 'btn btn-primary', text: actionText, onClick: onAction }),
+          ])
         : null,
     ])
   );
@@ -335,26 +347,50 @@ export function initMathToolbar(textarea, previewEl = null) {
 }
 
 /**
- * Student Navigation Shell (Desktop Sidebar + Mobile 5-item Bottom Nav)
+ * Student Navigation Shell — Midnight Navy Collapsible Sidebar + Shared Top Navbar
  */
-export function renderStudentShell({ active = 'dashboard', title = 'EduHelp', unreadCount = 0 }) {
+export function renderStudentShell({ active = 'dashboard', title = 'EduHelp', unreadCount = 0, userName = 'শিক্ষার্থী', userSub = 'Student Panel', breadcrumb = [] }) {
   const navItems = [
-    { id: 'dashboard', label: 'হোম', href: '/dashboard.html', icon: '⌂' },
-    { id: 'syllabus', label: 'সিলেবাস', href: '/syllabus.html', icon: '☰' },
-    { id: 'mistakes', label: 'ভুল', href: '/mistakes.html', icon: '⚑' },
-    { id: 'plan', label: 'প্ল্যান', href: '/plan.html', icon: '✓' },
-    { id: 'settings', label: 'প্রোফাইল', href: '/settings.html', icon: '⚙' },
+    { id: 'dashboard', label: 'Dashboard', href: '/dashboard.html', ic: 'dashboard' },
+    { id: 'syllabus', label: 'My Syllabus', href: '/syllabus.html', ic: 'book' },
+    { id: 'exam-center', label: 'Exam Center', href: '/exam-center.html', ic: 'calendar' },
+    { id: 'take-test', label: 'Take Test', href: '/take-test.html', ic: 'edit' },
+    { id: 'results', label: 'My Results', href: '/results.html', ic: 'chart' },
+    { id: 'mistakes', label: 'Mistake Tracker', href: '/mistakes.html', ic: 'alert' },
+    { id: 'plan', label: 'Study Plan', href: '/plan.html', ic: 'checkSquare' },
+    { id: 'notifications', label: 'Notifications', href: '/notifications.html', ic: 'bell', badge: unreadCount },
+    { id: 'profile', label: 'My Profile', href: '/profile.html', ic: 'user' },
+    { id: 'settings', label: 'Settings', href: '/settings.html', ic: 'settings' },
   ];
 
   const sidebarMount = document.getElementById('student-sidebar');
+  let backdrop = document.getElementById('student-sidebar-backdrop');
+  if (!backdrop && sidebarMount) {
+    backdrop = el('div', { id: 'student-sidebar-backdrop', className: 'sidebar-backdrop hidden' });
+    document.body.appendChild(backdrop);
+  }
+
+  function closeDrawer() {
+    sidebarMount?.classList.remove('is-open');
+    backdrop?.classList.add('hidden');
+  }
+  backdrop?.addEventListener('click', closeDrawer);
+
   if (sidebarMount) {
     sidebarMount.textContent = '';
-    sidebarMount.appendChild(
+    const brandRow = el('div', { className: 'sb-brand' }, [
       el('a', { href: '/dashboard.html', className: 'brand-logo' }, [
-        el('span', { className: 'brand-mark', text: 'E' }),
-        el('span', { text: 'EduHelp' }),
-      ])
-    );
+        el('span', { className: 'brand-mark' }, [icon('gradCap', 20)]),
+        el('span', { className: 'brand-text', text: 'EduHelp' }),
+      ]),
+      el('button', {
+        type: 'button',
+        className: 'sb-collapse-btn',
+        'aria-label': 'সাইডবার সংকুচিত করুন',
+        onClick: () => sidebarMount.classList.toggle('is-collapsed'),
+      }, [icon('chevronLeft', 16)]),
+    ]);
+    sidebarMount.appendChild(brandRow);
 
     const ul = el('ul', { className: 'nav-list' });
     for (const item of navItems) {
@@ -364,55 +400,107 @@ export function renderStudentShell({ active = 'dashboard', title = 'EduHelp', un
             href: item.href,
             className: `nav-link ${active === item.id ? 'is-active' : ''}`,
           }, [
-            el('span', { text: `${item.icon} ${item.label}` }),
+            el('span', { className: 'nav-link-inner' }, [
+              icon(item.ic, 18),
+              el('span', { className: 'sb-label', text: item.label }),
+            ]),
+            item.badge > 0 ? el('span', { className: 'sb-badge', text: String(item.badge) }) : null,
           ]),
         ])
       );
     }
-    ul.appendChild(
-      el('li', {}, [
-        el('a', {
-          href: '/notifications.html',
-          className: `nav-link ${active === 'notifications' ? 'is-active' : ''}`,
-        }, [
-          el('span', { text: '🔔 নোটিফিকেশন' }),
-          unreadCount > 0 ? el('span', { className: 'badge badge-info', text: toBnDigits(unreadCount) }) : null,
+    sidebarMount.appendChild(ul);
+
+    const initial = (userName || 'S').trim().charAt(0).toUpperCase();
+    sidebarMount.appendChild(
+      el('div', { className: 'sb-user' }, [
+        el('div', { className: 'avatar-circle', text: initial }),
+        el('div', { className: 'sb-user-info' }, [
+          el('div', { className: 'sb-user-name', text: userName }),
+          el('div', { className: 'sb-user-role', text: userSub }),
         ]),
       ])
     );
-    sidebarMount.appendChild(ul);
+
+    const logoutBtn = el('button', {
+      type: 'button',
+      className: 'btn btn-primary btn-sm',
+      style: 'width:100%; margin-top:var(--s2)',
+      onClick: async () => {
+        try {
+          await api.post('/api/logout', {});
+        } finally {
+          window.location.replace('/login.html');
+        }
+      },
+    }, [
+      icon('logout', 15),
+      el('span', { className: 'sb-label', text: 'Log Out' }),
+    ]);
+    sidebarMount.appendChild(logoutBtn);
   }
 
   const topbarMount = document.getElementById('student-topbar');
   if (topbarMount) {
     topbarMount.textContent = '';
-    topbarMount.appendChild(el('h1', { text: title, style: 'margin:0; font-size: var(--t-h2)' }));
-    topbarMount.appendChild(
+    const leftGroup = el('div', { className: 'row' }, [
+      el('button', {
+        type: 'button',
+        className: 'mobile-menu-btn',
+        'aria-label': 'মেনু খুলুন',
+        onClick: () => {
+          sidebarMount?.classList.add('is-open');
+          backdrop?.classList.remove('hidden');
+        },
+      }, [icon('menu', 18)]),
+      el('div', {}, [
+        breadcrumb.length
+          ? el('div', { className: 'breadcrumb' }, breadcrumb.map((b, i) =>
+              i === breadcrumb.length - 1 ? el('span', { text: b.label }) : el('span', {}, [el('a', { href: b.href, text: b.label }), ' / '])
+            ))
+          : null,
+        el('h1', { text: title, style: 'margin:0; font-size: var(--t-h3)' }),
+      ]),
+    ]);
+
+    const searchBox = el('div', { className: 'topbar-search' }, [
+      icon('search', 15),
+      el('input', {
+        type: 'search',
+        placeholder: 'Search chapters, results...',
+        'aria-label': 'Search',
+        onKeydown: (e) => {
+          if (e.key === 'Enter' && e.currentTarget.value.trim()) {
+            window.location.href = `/syllabus.html?q=${encodeURIComponent(e.currentTarget.value.trim())}`;
+          }
+        },
+      }),
+    ]);
+
+    const initial = (userName || 'S').trim().charAt(0).toUpperCase();
+    const rightGroup = el('div', { className: 'row' }, [
+      searchBox,
       el('a', {
         href: '/notifications.html',
         className: 'btn btn-secondary btn-sm',
-        'aria-label': 'নোটিফিকেশন',
+        'aria-label': 'Notifications',
+        style: 'padding:0 10px',
       }, [
-        el('span', { text: '🔔' }),
-        unreadCount > 0 ? el('span', { className: 'badge badge-info', text: toBnDigits(unreadCount) }) : null,
-      ])
-    );
-  }
+        icon('bell', 16),
+        unreadCount > 0 ? el('span', { className: 'badge badge-warning', text: String(unreadCount) }) : null,
+      ]),
+      el('a', {
+        href: '/profile.html',
+        className: 'avatar-circle',
+        title: userName,
+        'aria-label': 'My Profile',
+        style: 'text-decoration:none',
+        text: initial,
+      }),
+    ]);
 
-  const bottomMount = document.getElementById('student-bottom-nav');
-  if (bottomMount) {
-    bottomMount.textContent = '';
-    for (const item of navItems) {
-      bottomMount.appendChild(
-        el('a', {
-          href: item.href,
-          className: `bottom-nav-item ${active === item.id ? 'is-active' : ''}`,
-        }, [
-          el('span', { 'aria-hidden': 'true', text: item.icon }),
-          el('span', { text: item.label }),
-        ])
-      );
-    }
+    topbarMount.appendChild(leftGroup);
+    topbarMount.appendChild(rightGroup);
   }
 }
 
@@ -451,7 +539,7 @@ export function renderAdminShell({ active = 'overview', title = 'অ্যাড
       el('div', { className: 'row-between' }, [
         el('a', { href: '/admin/index.html', className: 'brand-logo' }, [
           el('span', { className: 'brand-mark', text: 'A' }),
-          el('span', { text: 'EduHelp Admin' }),
+          el('span', {}, ['Edu', el('span', { className: 'brand-accent', text: 'Help' }), ' Admin']),
         ]),
         el('button', {
           type: 'button',
@@ -538,7 +626,7 @@ export function renderTeacherShell({ active = 'evaluations' }) {
     el('div', { className: 'row' }, [
       el('a', { href: '/teacher/index.html', className: 'brand-logo' }, [
         el('span', { className: 'brand-mark', text: 'T' }),
-        el('span', { text: 'EduHelp Teacher' }),
+        el('span', {}, ['Edu', el('span', { className: 'brand-accent', text: 'Help' }), ' Teacher']),
       ]),
       el('nav', { className: 'row', 'aria-label': 'শিক্ষক নেভিগেশন' }, [
         el('a', {

@@ -90,7 +90,7 @@ class DatabaseSeeder extends Seeder
 
                 $conceptId = DB::table('concepts')->insertGetId([
                     'chapter_id' => $chId,
-                    'name' => $chName . ' — মূল ধারণা',
+                    'name' => $chName.' — মূল ধারণা',
                     'is_active' => true,
                     'created_at' => $now,
                     'updated_at' => $now,
@@ -209,5 +209,12 @@ class DatabaseSeeder extends Seeder
                 }
             }
         }
+
+        $this->call(Class6MathematicsSeeder::class);
+        $this->call(Class6BanglaSeeder::class);
+        $this->call(Class6BanglaGrammarSeeder::class);
+        $this->call(Class6AnandapathSeeder::class);
+        $this->call(Class6EnglishForTodaySeeder::class);
+        $this->call(DemoUserSeeder::class);
     }
 }

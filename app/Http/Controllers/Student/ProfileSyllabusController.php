@@ -76,7 +76,7 @@ class ProfileSyllabusController extends Controller
         $q = trim((string) $request->query('q', ''));
         $query = DB::table('schools')->whereNull('merged_into_id');
         if ($q !== '') {
-            $query->where('name', 'like', "%{$q}%");
+            $query->whereRaw('LOWER(name) LIKE ?', ['%'.mb_strtolower($q).'%']);
         }
 
         return response()->json(['schools' => $query->orderBy('name')->limit(25)->get()]);
@@ -205,7 +205,7 @@ class ProfileSyllabusController extends Controller
         ]);
 
         $examSystemId = null;
-        if (!empty($validated['system_type']) && !empty($validated['school_id'])) {
+        if (! empty($validated['system_type']) && ! empty($validated['school_id'])) {
             $examSystemId = DB::table('exam_systems')->insertGetId([
                 'school_id' => $validated['school_id'],
                 'system_type' => $validated['system_type'],
@@ -236,7 +236,7 @@ class ProfileSyllabusController extends Controller
     {
         $user = Auth::user();
         $exam = DB::table('student_exams')->where('id', $id)->where('user_id', $user->id)->first();
-        if (!$exam) {
+        if (! $exam) {
             return response()->json(['message' => 'পরীক্ষা পাওয়া যায়নি।'], 404);
         }
 
@@ -258,7 +258,7 @@ class ProfileSyllabusController extends Controller
     {
         $user = Auth::user();
         $exam = DB::table('student_exams')->where('id', $id)->where('user_id', $user->id)->first();
-        if (!$exam) {
+        if (! $exam) {
             return response()->json(['message' => 'পরীক্ষা পাওয়া যায়নি।'], 404);
         }
 
@@ -290,7 +290,7 @@ class ProfileSyllabusController extends Controller
             ->select('chapters.*', 'subjects.name as subject_name')
             ->first();
 
-        if (!$chapter) {
+        if (! $chapter) {
             return response()->json(['message' => 'অধ্যায় পাওয়া যায়নি।'], 404);
         }
 

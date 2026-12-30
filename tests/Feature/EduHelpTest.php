@@ -69,6 +69,36 @@ class EduHelpTest extends TestCase
             ->assertOk();
     }
 
+    public function test_demo_student_is_class_six_and_dashboard_reports_real_structure(): void
+    {
+        $student = User::where('email', 'student@eduhelp.local')->first();
+        $this->assertNotNull($student);
+
+        $this->actingAs($student, 'web')
+            ->getJson('/api/profile')
+            ->assertOk()
+            ->assertJsonPath('profile.class_level', 6)
+            ->assertJsonPath('profile.stream', null);
+
+        $dashboard = $this->actingAs($student, 'web')
+            ->getJson('/api/dashboard')
+            ->assertOk()
+            ->assertJsonStructure([
+                'overall_progress_percent',
+                'subjects',
+                'study_consistency' => [
+                    'weekly' => ['labels', 'actual', 'target'],
+                    'monthly' => ['labels', 'actual', 'target'],
+                ],
+            ]);
+
+        $subjects = $dashboard->json('subjects');
+        $this->assertNotEmpty($subjects);
+        foreach ($subjects as $subject) {
+            $this->assertArrayHasKey('in_progress_count', $subject);
+        }
+    }
+
     public function test_full_exam_flow_hides_mcq_keys_enforces_deadline_and_grades_via_job(): void
     {
         $student = User::create(['name' => 'S3', 'email' => 's3@example.com', 'role' => 'student']);

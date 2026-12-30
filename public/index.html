@@ -1,144 +1,212 @@
-<!DOCTYPE html>
-<html lang="bn">
+﻿<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EduHelp — ব্যক্তিগত সিলেবাস ও AI উত্তর মূল্যায়ন</title>
+  <title>EduHelp — Academic Intelligence & Syllabus Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700&family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/animations.css">
   <link rel="stylesheet" href="/assets/css/student.css">
+  <link rel="stylesheet" href="/assets/css/landing.css">
 </head>
-<body>
-  <a href="#main" class="skip-link">মূল লেখায় যান</a>
+<body class="landing-page">
+  <a href="#main" class="skip-link">Skip to main content</a>
 
   <header class="pub-header">
     <div class="container pub-header-inner">
-      <a href="/index.html" class="brand-logo">
-        <span class="brand-mark" aria-hidden="true">E</span>
+      <a href="/index.html" class="brand-logo" aria-label="EduHelp Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </span>
         <span>EduHelp</span>
       </a>
-      <nav class="row" aria-label="প্রাথমিক নেভিগেশন">
-        <a href="#how-it-works" class="btn btn-ghost btn-sm">কীভাবে কাজ করে</a>
-        <a href="#faq" class="btn btn-ghost btn-sm">প্রশ্নোত্তর</a>
-        <a href="/login.html" class="btn btn-secondary btn-sm">লগইন</a>
+      <nav class="row" aria-label="Primary navigation">
+        <a href="#workflow" class="btn btn-ghost btn-sm">How it works</a>
+        <a href="#capabilities" class="btn btn-ghost btn-sm">Features</a>
+        <a href="/admin/login.html" class="btn btn-ghost btn-sm">Admin</a>
+        <a href="/login.html" class="btn btn-primary btn-sm">Sign in</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="container hero-grid">
+    <!-- Colorful Emerald + Amber + Coral Hero (Zero Purple / Blue / Indigo) -->
+    <section class="lp-hero">
+      <div class="lp-orb lp-orb-1" aria-hidden="true"></div>
+      <div class="lp-orb lp-orb-2" aria-hidden="true"></div>
+      <div class="lp-orb lp-orb-3" aria-hidden="true"></div>
+
+      <div class="container hero-grid" style="position:relative; z-index:2">
         <div class="stack-md">
-          <h1>নিজের সিলেবাস গুছিয়ে পড়ুন, প্রতিটি উত্তরের ব্যাখ্যাসহ মূল্যায়ন পান</h1>
-          <p class="muted">৬ষ্ঠ–১২শ শ্রেণির শিক্ষার্থীদের জন্য পরীক্ষাভিত্তিক ব্যক্তিগত সিলেবাস, অধ্যায়ভিত্তিক পরীক্ষা এবং Rubric অনুযায়ী AI ও শিক্ষক যাচাইকৃত ফলাফল।</p>
+          <span class="lp-eyebrow">
+            <span class="lp-eyebrow-dot" aria-hidden="true"></span>
+            Classes 6–12 · NCTB Curriculum
+          </span>
+
+          <h1>
+            Organize your syllabus, get
+            <span class="lp-highlight">rubric-based</span>
+            feedback on every answer
+          </h1>
+
+          <p style="font-size:1.05rem; max-width:54ch; margin:0; color:var(--lp-body)">
+            Exam-wise personal syllabus tracking, timed chapter assessments, AI rubric evaluation, and teacher cross-checking — designed for focused, joyful learning.
+          </p>
+
           <div class="row">
-            <a href="/login.html" class="btn btn-primary">Gmail দিয়ে শুরু করুন</a>
+            <a href="/login.html" class="btn btn-primary btn-lg">Continue with Google</a>
+            <a href="#workflow" class="btn btn-amber btn-lg">See how it works</a>
+          </div>
+
+          <div class="row text-xs" style="gap:var(--s5); padding-top:var(--s2); color:var(--lp-muted)">
+            <span><strong style="color:var(--lp-ink)">Official vs Retry</strong> tracked separately</span>
+            <span><strong style="color:var(--lp-ink)">Teacher cross-check</strong> in 7 days</span>
+            <span><strong style="color:var(--lp-ink)">Server-synced</strong> timers</span>
           </div>
         </div>
 
-        <div class="card card-tint stack-sm" aria-label="ড্যাশবোর্ডের নমুনা">
-          <div class="row-between">
-            <strong>আজকের পড়ার অবস্থা</strong>
-            <span class="badge badge-success">✔ ৭২% সম্পন্ন</span>
-          </div>
-          <div class="card stack-sm">
-            <div class="row-between">
-              <span>রসায়ন · অধ্যায় ৩ (মোল ধারণা)</span>
-              <span class="badge badge-info">AI মূল্যায়িত</span>
-            </div>
-            <p class="text-sm muted" style="margin:0">সৃজনশীল (গ): প্রয়োগের ধাপে উদ্দীপকের ঘনমাত্রা উল্লেখ করলে পূর্ণ নম্বর পাবেন।</p>
-          </div>
-          <div class="card stack-sm">
-            <div class="row-between">
-              <span>প্রথম সাময়িক পরীক্ষা</span>
-              <span class="badge badge-warning">⏳ ১২ দিন বাকি</span>
-            </div>
-            <p class="text-sm muted" style="margin:0">বাকি অধ্যায়: পদার্থবিজ্ঞান ২টি, গণিত ১টি</p>
-          </div>
+        <div class="lp-hero-visual">
+          <img
+            src="/assets/img/hero-student.jpg"
+            alt="Smiling student studying with a laptop and stacked textbooks"
+            class="lp-hero-img"
+          >
+          <span class="lp-float-pill lp-float-top" aria-hidden="true">★ 70%+ Mastery Goal</span>
+          <span class="lp-float-pill lp-float-bottom" aria-hidden="true">✔ Rubric Evaluated</span>
         </div>
       </div>
     </section>
 
-    <section id="how-it-works" class="section-block">
-      <div class="container stack-md">
-        <h2>কীভাবে কাজ করে</h2>
+    <!-- 3-Step Workflow -->
+    <section id="workflow" class="container" style="padding-block:var(--s8)">
+      <div class="stack-lg">
+        <div style="text-align:center; max-width:620px; margin-inline:auto">
+          <h2>A colorful, disciplined study workflow</h2>
+          <p class="muted" style="margin:0">Three clear steps from first login to exam readiness.</p>
+        </div>
+
         <div class="grid-3">
-          <article class="card stack-sm">
-            <span class="badge badge-info">ধাপ ১</span>
-            <h3>সিলেবাস সাজান</h3>
-            <p class="muted">শ্রেণি, গ্রুপ ও স্কুলের পরীক্ষার তারিখ অনুযায়ী প্রতিটি পরীক্ষার বিষয় ও অধ্যায় ঠিক করুন।</p>
+          <article class="card lp-step-card stack-sm">
+            <img src="/assets/img/goal-target.jpg" alt="Target goal illustration" class="card-illus">
+            <span class="badge lp-badge-mint" style="width:fit-content; margin-inline:auto">Step 1</span>
+            <h3 class="card-title">Configure Your Syllabus</h3>
+            <p class="text-sm muted" style="margin:0">Choose your Two-Exam or Three-Exam system, set tentative dates, and select chapters per exam.</p>
           </article>
-          <article class="card stack-sm">
-            <span class="badge badge-info">ধাপ ২</span>
-            <h3>অধ্যায়ভিত্তিক পরীক্ষা দিন</h3>
-            <p class="muted">অধ্যায় পড়া শেষ হলে MCQ, সংক্ষিপ্ত ও সৃজনশীল প্রশ্নে নির্দিষ্ট সময়ে নিজেকে যাচাই করুন।</p>
+
+          <article class="card lp-step-card lp-step-2 stack-sm">
+            <img src="/assets/img/exam-calendar.jpg" alt="Exam calendar illustration" class="card-illus">
+            <span class="badge lp-badge-cream" style="width:fit-content; margin-inline:auto">Step 2</span>
+            <h3 class="card-title">Take Chapter Assessments</h3>
+            <p class="text-sm muted" style="margin:0">Complete a chapter to unlock timed MCQ, Short, and Creative questions with server-backed autosave.</p>
           </article>
-          <article class="card stack-sm">
-            <span class="badge badge-info">ধাপ ৩</span>
-            <h3>ভুল ধরুন ও আয়ত্ত করুন</h3>
-            <p class="muted">Rubric অনুযায়ী কোন পয়েন্টে নম্বর কমলো দেখুন, পুনরায় চেষ্টা করুন এবং পড়ার পরিকল্পনা আপডেট রাখুন।</p>
+
+          <article class="card lp-step-card lp-step-3 stack-sm">
+            <img src="/assets/img/trophy-award.jpg" alt="Achievement trophy illustration" class="card-illus">
+            <span class="badge lp-badge-coral" style="width:fit-content; margin-inline:auto">Step 3</span>
+            <h3 class="card-title">Fix Mistakes & Master</h3>
+            <p class="text-sm muted" style="margin:0">Review criterion-level scores, track repeated concepts, retry up to twice, and validate mastery separately.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section-block">
-      <div class="container stack-md">
-        <h2>শিক্ষার্থীদের জন্য যা যা থাকছে</h2>
+    <!-- Colorful Tinted Feature Cards -->
+    <section id="capabilities" style="background:#FFFFFF; border-block:1px solid var(--lp-mint-200); padding-block:var(--s8)">
+      <div class="container stack-lg">
+        <div style="text-align:center; max-width:620px; margin-inline:auto">
+          <h2>Built strictly around EduHelp PRD rules</h2>
+          <p class="muted" style="margin:0">Every workflow is crafted to help students understand, practice, and improve.</p>
+        </div>
+
         <div class="grid-2">
-          <div class="card">
-            <h3>পড়া শেষ বনাম আয়ত্ত</h3>
-            <p class="muted">অধ্যায় একবার পড়া মানেই আয়ত্ত নয়। ২ দিন পর নতুন প্রশ্নে ৭০%+ নম্বর পেলে তবেই অধ্যায় আয়ত্ত হিসেবে চিহ্নিত হয়।</p>
+          <div class="lp-feature-card lp-feat-mint row" style="align-items:flex-start; flex-wrap:nowrap">
+            <span class="lp-feat-icon lp-icon-teal" aria-hidden="true">★</span>
+            <div>
+              <h3 class="card-title" style="color:var(--lp-ink)">Completed ≠ Mastered</h3>
+              <p class="text-sm" style="margin:6px 0 0; color:var(--lp-body)">Reading a chapter is tracked separately from mastering it via new questions at least 2 days later with 70%+ score.</p>
+            </div>
           </div>
-          <div class="card">
-            <h3>গণিত ও বিজ্ঞানের সূত্র</h3>
-            <p class="muted">সৃজনশীলের ক, খ, গ, ঘ প্রতিটি অংশে আলাদা বক্স, সূত্র লেখার টুলবার এবং প্রয়োজনে খাতার ছবি যোগ করার সুবিধা।</p>
+
+          <div class="lp-feature-card lp-feat-cream row" style="align-items:flex-start; flex-wrap:nowrap">
+            <span class="lp-feat-icon lp-icon-amber" aria-hidden="true">∑</span>
+            <div>
+              <h3 class="card-title" style="color:var(--lp-ink)">Formula & Image Support</h3>
+              <p class="text-sm" style="margin:6px 0 0; color:var(--lp-body)">Separate boxes for ক, খ, গ, ঘ with a KaTeX math toolbar and up to 3 image uploads (2MB max each) for Math & Chemistry.</p>
+            </div>
           </div>
-          <div class="card">
-            <h3>শিক্ষকের Cross-Check ও আপত্তি</h3>
-            <p class="muted">AI-এর দেওয়া নম্বরে সন্দেহ থাকলে ৭ দিনের মধ্যে আপত্তি জানাতে পারবেন; শিক্ষক rubric দেখে চূড়ান্ত নম্বর দেবেন।</p>
+
+          <div class="lp-feature-card lp-feat-coral row" style="align-items:flex-start; flex-wrap:nowrap">
+            <span class="lp-feat-icon lp-icon-coral" aria-hidden="true">⚑</span>
+            <div>
+              <h3 class="card-title" style="color:var(--lp-ink)">Mistake & Concept Tracker</h3>
+              <p class="text-sm" style="margin:6px 0 0; color:var(--lp-body)">Every error is tagged by concept and status (New, Practicing, Corrected, Repeated) so weak areas never go unnoticed.</p>
+            </div>
           </div>
-          <div class="card">
-            <h3>সময়ের আগেই রিমাইন্ডার</h3>
-            <p class="muted">পরীক্ষার আগে কোন বিষয়ে অগ্রগতি কম বা কোন অধ্যায় ৭ দিন ধরে আটকে আছে তা নিয়মিত মনে করিয়ে দেবে।</p>
+
+          <div class="lp-feature-card lp-feat-leaf row" style="align-items:flex-start; flex-wrap:nowrap">
+            <span class="lp-feat-icon lp-icon-leaf" aria-hidden="true">✔</span>
+            <div>
+              <h3 class="card-title" style="color:var(--lp-ink)">Teacher Cross-Check & Appeals</h3>
+              <p class="text-sm" style="margin:6px 0 0; color:var(--lp-body)">Raise an objection once per written answer within 7 days. Teachers review anonymized responses and log corrections.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="faq" class="section-block">
-      <div class="container stack-md">
-        <h2>সচরাচর জিজ্ঞাসা</h2>
-        <div class="stack-sm">
-          <details class="card">
-            <summary><strong>আলাদা পাসওয়ার্ড মনে রাখতে হবে কি?</strong></summary>
-            <p class="muted" style="margin-top:var(--s2)">না। আপনার Gmail অ্যাকাউন্ট দিয়েই নিরাপদে লগইন করতে পারবেন।</p>
-          </details>
-          <details class="card">
-            <summary><strong>দিনে কয়টি সৃজনশীল পরীক্ষা দেওয়া যাবে?</strong></summary>
-            <p class="muted" style="margin-top:var(--s2)">মানসম্মত মূল্যায়নের জন্য প্রতিদিন সর্বোচ্চ ৩টি সৃজনশীল প্রশ্ন শুরু করা যায়। সীমা শেষ হলে MCQ অনুশীলন চালু থাকবে।</p>
-          </details>
-          <details class="card">
-            <summary><strong>আমার পরীক্ষার উত্তর কি অন্য কেউ দেখতে পারবে?</strong></summary>
-            <p class="muted" style="margin-top:var(--s2)">না। আপনার ফলাফল শুধু আপনি দেখবেন, এবং AI মূল্যায়নের সময় আপনার নাম বা ইমেইল পাঠানো হয় না।</p>
-          </details>
+    <!-- Deep Emerald CTA Band -->
+    <section class="container" style="padding-block:var(--s8)">
+      <div class="lp-stats-strip stack-md">
+        <h2 style="margin:0; font-size:clamp(1.5rem,1.2rem + 1.2vw,2.1rem)">Ready to organize your exam preparation?</h2>
+        <p style="margin:0 auto; max-width:52ch; color:#DDF5ED">
+          Start free with your Google account and track every chapter, mistake, and score in one calm place.
+        </p>
+        <div class="row" style="justify-content:center">
+          <a href="/login.html" class="btn btn-amber btn-lg">Start Learning Free</a>
+          <a href="/privacy.html" class="btn btn-secondary btn-lg">Privacy Policy</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="pub-footer">
-    <div class="container row-between text-sm muted">
-      <span>© ২০২৬ EduHelp — বাংলাদেশের শিক্ষার্থীদের শিক্ষাসহায়ক প্ল্যাটফর্ম</span>
-      <div class="row">
-        <a href="/privacy.html">তথ্য ও গোপনীয়তা নীতি</a>
-        <a href="/login.html">শিক্ষার্থী লগইন</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="stack-sm">
+          <a href="/index.html" class="brand-logo brand-logo-light">
+            <span class="brand-mark" aria-hidden="true">E</span>
+            <span>EduHelp</span>
+          </a>
+          <p class="text-sm" style="margin:0; max-width:42ch; color:#CBE4DC">
+            Personal syllabus, timed assessments, and rubric-based evaluation platform for students across Bangladesh.
+          </p>
+        </div>
+        <div class="stack-xs text-sm">
+          <strong style="color:#FFFFFF">Student Panel</strong>
+          <a href="/login.html">Sign in</a>
+          <a href="/dashboard.html">Dashboard</a>
+          <a href="/privacy.html">Privacy Policy</a>
+        </div>
+        <div class="stack-xs text-sm">
+          <strong style="color:#FFFFFF">Staff Portals</strong>
+          <a href="/teacher/index.html">Teacher Panel</a>
+          <a href="/admin/login.html">Admin Panel</a>
+        </div>
+      </div>
+      <div class="row-between text-xs" style="padding-top:var(--s4)">
+        <span>© 2026 EduHelp</span>
+        <span>Emerald, Teal, Amber & Coral Landing Theme</span>
       </div>
     </div>
   </footer>
+  <script type="module" src="/assets/js/core/motion.js"></script>
 </body>
 </html>

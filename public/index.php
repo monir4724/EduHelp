@@ -5,6 +5,15 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+if (PHP_SAPI === 'cli-server') {
+    $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+    $publicFile = realpath(__DIR__.urldecode($path));
+
+    if ($publicFile && str_starts_with($publicFile, realpath(__DIR__).DIRECTORY_SEPARATOR) && is_file($publicFile)) {
+        return false;
+    }
+}
+
 // Determine if the application is in maintenance mode...
 if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php')) {
     require $maintenance;

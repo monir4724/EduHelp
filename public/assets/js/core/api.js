@@ -49,7 +49,7 @@ async function parseJsonSafe(res) {
   try {
     return JSON.parse(text);
   } catch {
-    return { message: text };
+    return null;
   }
 }
 
@@ -97,6 +97,7 @@ export async function request(url, options = {}, _retried419 = false) {
   }
 
   const data = await parseJsonSafe(res);
+  const isJsonResponse = res.headers.get('content-type')?.includes('application/json');
 
   if (res.status === 401) {
     if (!options.skipAuthRedirect) {
@@ -129,7 +130,10 @@ export async function request(url, options = {}, _retried419 = false) {
   }
 
   if (!res.ok) {
-    throw new ApiError(data?.message || 'সার্ভারে সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।', {
+    const message = data?.message || (isJsonResponse
+      ? 'সার্ভারে সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।'
+      : 'সার্ভার থেকে অপ্রত্যাশিত উত্তর এসেছে। Laravel backend চালু আছে কিনা যাচাই করুন।');
+    throw new ApiError(message, {
       status: res.status,
       data,
       retryable: res.status >= 500,

@@ -73,6 +73,44 @@ class AuthController extends Controller
         ]);
     }
 
+    public function demoLogin(Request $request): JsonResponse
+    {
+        if (!app()->environment('local')) {
+            return response()->json(['message' => 'Demo login শুধুমাত্র local environment-এ চালু।'], 403);
+        }
+
+        $validated = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
+        ]);
+
+        $demoCredentials = [
+            'student@eduhelp.local' => 'Student@1234',
+            'teacher@eduhelp.local' => 'Teacher@1234',
+        ];
+
+        $email = strtolower($validated['email']);
+        if (!isset($demoCredentials[$email]) || !hash_equals($demoCredentials[$email], $validated['password'])) {
+            return response()->json(['message' => 'ইমেইল বা পাসওয়ার্ড সঠিক নয়।'], 401);
+        }
+
+        $user = User::where('email', $email)->first();
+        if (!$user || $user->trashed()) {
+            return response()->json(['message' => 'ডেমো ব্যবহারকারী পাওয়া যায়নি।'], 404);
+        }
+
+        Auth::guard('web')->login($user, true);
+        $request->session()->regenerate();
+
+        $redirect = $user->role === 'teacher' ? '/teacher/index.html' : '/dashboard.html';
+
+        return response()->json([
+            'message' => 'ডেমো লগইন সফল হয়েছে।',
+            'role' => $user->role,
+            'redirect' => $redirect,
+        ]);
+    }
+
     public function logout(Request $request): JsonResponse
     {
         Auth::guard('web')->logout();

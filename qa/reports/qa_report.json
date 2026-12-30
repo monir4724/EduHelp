@@ -1,0 +1,254 @@
+{
+  "summary": {
+    "total": 35,
+    "passed": 35,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "name": "PHPUnit EduHelpTest suite",
+      "category": "backend",
+      "status": "PASS",
+      "detail": "All backend feature tests passed"
+    },
+    {
+      "name": "Secret & token scan (source + git history + .env)",
+      "category": "security",
+      "status": "PASS",
+      "detail": "130 files clean"
+    },
+    {
+      "name": "public page load /",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "public page load /privacy.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "public page load /login.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "public page load /admin/login.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "public page load /404.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "Student demo login -> /dashboard.html",
+      "category": "journey",
+      "status": "PASS",
+      "detail": "Authenticated successfully"
+    },
+    {
+      "name": "student page load /dashboard.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "student page load /syllabus.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "student page load /exam-center.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "student page load /take-test.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "student page load /chapter.html?id=1",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "student page load /results.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "student page load /mistakes.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "student page load /plan.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "student page load /notifications.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "student page load /profile.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "student page load /settings.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "Student start MCQ Practice attempt",
+      "category": "exam",
+      "status": "PASS",
+      "detail": "http://127.0.0.1:8000/attempt.html?id=2"
+    },
+    {
+      "name": "Exam autosave & reload recovery",
+      "category": "exam",
+      "status": "PASS",
+      "detail": "Option persisted=True"
+    },
+    {
+      "name": "Exam submit -> AI/MCQ result page",
+      "category": "exam",
+      "status": "PASS",
+      "detail": "http://127.0.0.1:8000/result.html?id=2"
+    },
+    {
+      "name": "RBAC isolation (Student blocked from Admin/Teacher)",
+      "category": "security",
+      "status": "PASS",
+      "detail": "admin=401, teacher=403"
+    },
+    {
+      "name": "Teacher demo login -> /teacher/index.html",
+      "category": "journey",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "teacher page load /teacher/index.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "teacher page load /teacher/appeals.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "Admin login -> /admin/index.html",
+      "category": "journey",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "admin page load /admin/index.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "admin page load /admin/curriculum.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "admin page load /admin/content.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "admin page load /admin/rules.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "admin page load /admin/ai-results.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "admin page load /admin/schools.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "admin page load /admin/users.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "admin page load /admin/logs.html",
+      "category": "navigation",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    }
+  ],
+  "broken_links": [],
+  "console_errors": [],
+  "network_errors": [],
+  "layout_issues": [],
+  "accessibility": [],
+  "storage_security": [],
+  "phpunit": {
+    "exit_code": 0,
+    "output": "{\"tool\":\"phpunit\",\"result\":\"passed\",\"tests\":5,\"passed\":5,\"assertions\":41,\"duration_ms\":688}"
+  },
+  "secret_scan": {
+    "env_tracked_check": "PASS",
+    "scanned_files": 130,
+    "findings_count": 0,
+    "findings": []
+  },
+  "screenshots": [
+    "qa/screenshots/01_landing.png",
+    "qa/screenshots/01_landing_mobile.png",
+    "qa/screenshots/02_login.png",
+    "qa/screenshots/02_login_mobile.png",
+    "qa/screenshots/03_admin_login.png",
+    "qa/screenshots/04_student_dashboard.png",
+    "qa/screenshots/04_student_dashboard_mobile.png",
+    "qa/screenshots/05_student_syllabus.png",
+    "qa/screenshots/06_student_exam_center.png",
+    "qa/screenshots/07_student_take_test.png",
+    "qa/screenshots/08_student_results.png",
+    "qa/screenshots/09_student_profile.png",
+    "qa/screenshots/10_exam_attempt.png",
+    "qa/screenshots/11_exam_result.png",
+    "qa/screenshots/12_teacher_index.png",
+    "qa/screenshots/13_admin_overview.png"
+  ]
+}

@@ -1,5 +1,5 @@
 import { api } from '../core/api.js';
-import { el } from '../core/ui.js';
+import { el, setButtonLoading } from '../core/ui.js';
 
 async function checkSession() {
   const statusEl = document.getElementById('login-status');
@@ -29,6 +29,32 @@ async function checkSession() {
       );
     }
   }
+}
+
+const demoForm = document.getElementById('demo-login-form');
+if (demoForm) {
+  demoForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const alertBox = document.getElementById('demo-login-alert');
+    const btn = document.getElementById('demo-login-btn');
+    alertBox.textContent = '';
+
+    setButtonLoading(btn, true, 'লগইন হচ্ছে...');
+    try {
+      const res = await api.post(
+        '/api/demo-login',
+        {
+          email: demoForm.email.value.trim(),
+          password: demoForm.password.value,
+        },
+        { skipAuthRedirect: true }
+      );
+      window.location.replace(res?.redirect || '/dashboard.html');
+    } catch (err) {
+      alertBox.appendChild(el('div', { className: 'alert alert-error text-sm', text: err.message }));
+      setButtonLoading(btn, false);
+    }
+  });
 }
 
 checkSession();

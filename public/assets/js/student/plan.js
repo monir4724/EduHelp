@@ -35,6 +35,8 @@ async function loadPlan() {
         title: 'কোনো পড়ার পরিকল্পনা নেই',
         message: 'আপনার সিলেবাস ও পরীক্ষার তারিখ অনুযায়ী স্বয়ংক্রিয়ভাবে পরিকল্পনা তৈরি হবে।',
         actionText: 'সিলেবাসে যান',
+        image: '/assets/img/study-notes.jpg',
+        imageAlt: 'Study checklist notebook illustration',
         onAction: () => { window.location.href = '/syllabus.html'; },
       });
       return;

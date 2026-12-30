@@ -16,7 +16,7 @@ async function loadRules() {
     root.textContent = '';
 
     // Daily Creative Limit
-    const limitInp = el('input', { type: 'number', className: 'input', value: dailyLimit, min: 1, max: 20, style: 'max-width:140px' });
+    const limitInp = el('input', { id: 'daily-creative-limit', type: 'number', className: 'input', value: dailyLimit, min: 1, max: 20, style: 'max-width:140px' });
     const limitBtn = el('button', {
       type: 'button',
       className: 'btn btn-primary btn-sm',
@@ -37,7 +37,7 @@ async function loadRules() {
     const limitCard = el('section', { className: 'card stack-sm' }, [
       el('h2', { className: 'card-title', text: 'দৈনিক সৃজনশীল সীমা' }),
       el('div', { className: 'row' }, [
-        el('label', { text: 'প্রতিদিন সর্বোচ্চ সৃজনশীল প্রশ্ন:' }),
+        el('label', { for: 'daily-creative-limit', text: 'প্রতিদিন সর্বোচ্চ সৃজনশীল প্রশ্ন:' }),
         limitInp,
         limitBtn,
       ]),
@@ -48,9 +48,10 @@ async function loadRules() {
       el('h2', { className: 'card-title', text: 'অধ্যায় পরীক্ষার গঠন ও সময় (Blueprints)' }),
     ]);
     for (const bp of blueprints) {
-      const mcqC = el('input', { type: 'number', className: 'input', value: bp.mcq_count ?? 10, style: 'width:80px' });
-      const shortC = el('input', { type: 'number', className: 'input', value: bp.short_count ?? 3, style: 'width:80px' });
-      const creC = el('input', { type: 'number', className: 'input', value: bp.creative_count ?? 1, style: 'width:80px' });
+      const subName = bp.subject_name || `বিষয় #${bp.subject_id}`;
+      const mcqC = el('input', { type: 'number', className: 'input', value: bp.mcq_count ?? 10, style: 'width:80px', 'aria-label': `${subName} MCQ সংখ্যা` });
+      const shortC = el('input', { type: 'number', className: 'input', value: bp.short_count ?? 3, style: 'width:80px', 'aria-label': `${subName} সংক্ষিপ্ত সংখ্যা` });
+      const creC = el('input', { type: 'number', className: 'input', value: bp.creative_count ?? 1, style: 'width:80px', 'aria-label': `${subName} সৃজনশীল সংখ্যা` });
       const saveBp = el('button', {
         type: 'button',
         className: 'btn btn-secondary btn-sm',
@@ -66,7 +67,7 @@ async function loadRules() {
       });
       bpCard.appendChild(
         el('div', { className: 'row-between', style: 'padding:var(--s2) 0; border-top:1px solid var(--line)' }, [
-          el('strong', { text: bp.subject_name || `বিষয় #${bp.subject_id}` }),
+          el('strong', { text: subName }),
           el('div', { className: 'row' }, [
             el('span', { className: 'text-sm', text: 'MCQ:' }), mcqC,
             el('span', { className: 'text-sm', text: 'সংক্ষিপ্ত:' }), shortC,
@@ -82,10 +83,11 @@ async function loadRules() {
       el('h2', { className: 'card-title', text: 'সাময়িক/বার্ষিক নম্বর বণ্টন' }),
     ]);
     for (const ms of schemes) {
-      const creM = el('input', { type: 'number', className: 'input', value: ms.creative ?? 50, style: 'width:80px' });
-      const shortM = el('input', { type: 'number', className: 'input', value: ms.short ?? 20, style: 'width:80px' });
-      const mcqM = el('input', { type: 'number', className: 'input', value: ms.mcq ?? 30, style: 'width:80px' });
-      const pracM = el('input', { type: 'number', className: 'input', value: ms.practical ?? 0, style: 'width:80px' });
+      const subName = ms.subject_name || `বিষয় #${ms.subject_id}`;
+      const creM = el('input', { type: 'number', className: 'input', value: ms.creative ?? 50, style: 'width:80px', 'aria-label': `${subName} সৃজনশীল নম্বর` });
+      const shortM = el('input', { type: 'number', className: 'input', value: ms.short ?? 20, style: 'width:80px', 'aria-label': `${subName} সংক্ষিপ্ত নম্বর` });
+      const mcqM = el('input', { type: 'number', className: 'input', value: ms.mcq ?? 30, style: 'width:80px', 'aria-label': `${subName} MCQ নম্বর` });
+      const pracM = el('input', { type: 'number', className: 'input', value: ms.practical ?? 0, style: 'width:80px', 'aria-label': `${subName} ব্যবহারিক নম্বর` });
       const saveMs = el('button', {
         type: 'button',
         className: 'btn btn-secondary btn-sm',
@@ -102,7 +104,7 @@ async function loadRules() {
       });
       msCard.appendChild(
         el('div', { className: 'row-between', style: 'padding:var(--s2) 0; border-top:1px solid var(--line)' }, [
-          el('strong', { text: ms.subject_name || `বিষয় #${ms.subject_id}` }),
+          el('strong', { text: subName }),
           el('div', { className: 'row' }, [
             el('span', { className: 'text-sm', text: 'সৃজনশীল:' }), creM,
             el('span', { className: 'text-sm', text: 'সংক্ষিপ্ত:' }), shortM,

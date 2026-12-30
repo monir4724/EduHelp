@@ -43,6 +43,8 @@ async function loadNotifications() {
       renderEmpty(root, {
         title: 'কোনো নোটিফিকেশন নেই',
         message: 'পরীক্ষার রিমাইন্ডার এবং মূল্যায়নের খবর এখানে দেখতে পাবেন।',
+        image: '/assets/img/notif-bell.jpg',
+        imageAlt: 'Notification bell illustration',
       });
       return;
     }

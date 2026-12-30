@@ -2,6 +2,7 @@
 
 namespace App\Modules\Grading;
 
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class EvaluationFinalizer
@@ -9,7 +10,7 @@ class EvaluationFinalizer
     public static function checkAttempt(int $attemptId): void
     {
         $attempt = DB::table('attempts')->where('id', $attemptId)->first();
-        if (!$attempt) {
+        if (! $attempt) {
             return;
         }
 
@@ -51,7 +52,7 @@ class EvaluationFinalizer
                 ->first();
 
             if ($progress && $progress->status === 'completed' && $progress->completed_at) {
-                $daysSince = now()->diffInDays($progress->completed_at);
+                $daysSince = Carbon::parse($progress->completed_at)->diffInDays(now(), false);
                 if ($daysSince >= 2) {
                     DB::table('chapter_progress')->where('id', $progress->id)->update([
                         'is_mastered' => true,

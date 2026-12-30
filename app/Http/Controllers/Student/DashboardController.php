@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
 use App\Support\DhakaTime;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -35,10 +36,14 @@ class DashboardController extends Controller
             $subTotal = count($chapters);
             $subDone = 0;
             $subMastered = 0;
+            $subInProgress = 0;
             foreach ($chapters as $ch) {
                 $p = $progressMap->get($ch->id);
                 if ($p?->status === 'completed') {
                     $subDone++;
+                }
+                if ($p?->status === 'in_progress') {
+                    $subInProgress++;
                 }
                 if ($p?->is_mastered) {
                     $subMastered++;
@@ -52,6 +57,7 @@ class DashboardController extends Controller
                 'id' => $sub->id,
                 'name' => $sub->name,
                 'completed_count' => $subDone,
+                'in_progress_count' => $subInProgress,
                 'total_count' => $subTotal,
                 'mastered_count' => $subMastered,
                 'progress_percent' => $pct,
@@ -118,6 +124,47 @@ class DashboardController extends Controller
             ->whereIn('status', ['new', 'practicing', 'repeated'])
             ->count();
 
+        $weeklyActual = array_fill(0, 7, 0.0);
+        $weeklyLabels = [];
+        $today = DhakaTime::now();
+        for ($dayIndex = 6; $dayIndex >= 0; $dayIndex--) {
+            $date = $today->subDays($dayIndex);
+            $weeklyLabels[] = $date->format('D');
+        }
+
+        $studySections = DB::table('attempt_sections')
+            ->join('attempts', 'attempts.id', '=', 'attempt_sections.attempt_id')
+            ->where('attempts.user_id', $user->id)
+            ->where('attempt_sections.status', 'submitted')
+            ->whereNotNull('attempt_sections.started_at')
+            ->whereNotNull('attempt_sections.submitted_at')
+            ->select('attempt_sections.started_at', 'attempt_sections.submitted_at')
+            ->get();
+
+        foreach ($studySections as $section) {
+            $started = CarbonImmutable::parse($section->started_at, DhakaTime::TZ);
+            $submitted = CarbonImmutable::parse($section->submitted_at, DhakaTime::TZ);
+            $minutes = max(0, min(240, $started->diffInMinutes($submitted)));
+            $age = $today->startOfDay()->diffInDays($submitted->startOfDay());
+            if ($age >= 0 && $age < 7) {
+                $weeklyActual[6 - $age] += $minutes / 60;
+            }
+        }
+
+        $weeklyActual = array_map(fn (float $hours): float => round($hours, 2), $weeklyActual);
+        $monthlyActual = [0.0, 0.0, 0.0, 0.0];
+        foreach ($studySections as $section) {
+            $submitted = CarbonImmutable::parse($section->submitted_at, DhakaTime::TZ);
+            $started = CarbonImmutable::parse($section->started_at, DhakaTime::TZ);
+            $minutes = max(0, min(240, $started->diffInMinutes($submitted)));
+            $age = $today->startOfDay()->diffInDays($submitted->startOfDay());
+            if ($age >= 0 && $age < 28) {
+                $weekIndex = intdiv((27 - $age), 7);
+                $monthlyActual[$weekIndex] += $minutes / 60;
+            }
+        }
+        $monthlyActual = array_map(fn (float $hours): float => round($hours, 2), $monthlyActual);
+
         return response()->json([
             'overall_progress_percent' => $totalChapters > 0 ? round(($completedChapters / $totalChapters) * 100) : 0,
             'completed_chapters_count' => $completedChapters,
@@ -126,6 +173,18 @@ class DashboardController extends Controller
             'subject_scores' => $subjectScores,
             'upcoming_exams' => $upcoming,
             'today_tasks' => $todayTasks,
+            'study_consistency' => [
+                'weekly' => [
+                    'labels' => $weeklyLabels,
+                    'actual' => $weeklyActual,
+                    'target' => array_fill(0, 7, 2.5),
+                ],
+                'monthly' => [
+                    'labels' => ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    'actual' => $monthlyActual,
+                    'target' => array_fill(0, 4, 17.5),
+                ],
+            ],
             'daily_creative_limit' => [
                 'limit' => $limit,
                 'used' => $usedToday,
